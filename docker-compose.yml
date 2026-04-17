@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  flask-backend:
+    build: ./backend
+    container_name: flask-backend
+    ports:
+      - "5000:5000"
+    networks:
+      - assignment-network
+
+  express-frontend:
+    build: ./frontend
+    container_name: express-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - flask-backend
+    networks:
+      - assignment-network
+
+networks:
+  assignment-network:
+    driver: bridge

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flask Assignment 2 Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 50px; }
+        .form-container { border: 1px solid #ccc; padding: 20px; width: 300px; border-radius: 5px; }
+        input { width: 90%; padding: 8px; margin: 10px 0; }
+        button { padding: 10px 15px; background-color: #28a745; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <div class="form-container">
+        <h2>Submit Data</h2>
+        <form id="assignmentForm">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <button type="submit">Send to Flask Backend</button>
+        </form>
+        <p id="responseMessage" style="color: blue; margin-top: 15px;"></p>
+    </div>
+
+    <script>
+        document.getElementById('assignmentForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const responseElement = document.getElementById('responseMessage');
+
+            try {
+                // Connecting to the Flask backend exposed on localhost:5000
+                const response = await fetch('http://localhost:5000/submit', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email })
+                });
+                
+                const result = await response.json();
+                responseElement.innerText = result.message;
+            } catch (error) {
+                responseElement.innerText = "Error connecting to the backend.";
+                responseElement.style.color = "red";
+            }
+        });
+    </script>
+</body>
+</html>
